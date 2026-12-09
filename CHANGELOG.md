@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.2] - 2026-12-08
+
+### Changed
+
+- No code changes. Patch release to validate the npm trusted publisher
+  (GitHub Actions OIDC) configuration before its first-use deadline.
+
 ## [0.3.1] - 2026-12-08
 
 ### Fixed
