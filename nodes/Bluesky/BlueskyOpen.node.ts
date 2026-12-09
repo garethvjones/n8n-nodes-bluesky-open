@@ -191,18 +191,18 @@ export class BlueskyOpen implements INodeType {
 				noDataExpression: true,
 				displayOptions: { show: { resource: ['post'] } },
 				options: [
-					{ name: 'Create a Post', value: 'create', action: 'Create a post' },
-					{ name: 'Delete a Post', value: 'delete', action: 'Delete a post' },
-					{ name: 'Get a Post', value: 'get', action: 'Get a post' },
+					{ name: 'Create', value: 'create', action: 'Create a post' },
+					{ name: 'Delete', value: 'delete', action: 'Delete a post' },
+					{ name: 'Get', value: 'get', action: 'Get a post' },
 					{ name: 'Get a Post Thread', value: 'getThread', action: 'Get a post thread' },
 					{ name: 'Get Quotes of a Post', value: 'getQuotes', action: 'Get quotes of a post' },
 					{ name: 'Get the Likes of a Post', value: 'getLikes', action: 'Get the likes of a post' },
 					{ name: 'Get the Reposts of a Post', value: 'getReposts', action: 'Get the reposts of a post' },
-					{ name: 'Like a Post', value: 'like', action: 'Like a post' },
-					{ name: 'Repost a Post', value: 'repost', action: 'Repost a post' },
-					{ name: 'Search Posts', value: 'search', action: 'Search posts' },
-					{ name: 'Unlike a Post', value: 'unlike', action: 'Unlike a post' },
-					{ name: 'Unrepost a Post', value: 'unrepost', action: 'Unrepost a post' },
+					{ name: 'Like', value: 'like', action: 'Like a post' },
+					{ name: 'Repost', value: 'repost', action: 'Repost a post' },
+					{ name: 'Search', value: 'search', action: 'Search posts' },
+					{ name: 'Unlike', value: 'unlike', action: 'Unlike a post' },
+					{ name: 'Unrepost', value: 'unrepost', action: 'Unrepost a post' },
 				],
 				default: 'create',
 			},
@@ -227,7 +227,7 @@ export class BlueskyOpen implements INodeType {
 				noDataExpression: true,
 				displayOptions: { show: { resource: ['notification'] } },
 				options: [
-					{ name: 'Get Many Notifications', value: 'list', action: 'Get many notifications' },
+					{ name: 'Get Many', value: 'list', action: 'Get many notifications' },
 					{ name: 'Get the Unread Notification Count', value: 'getUnreadCount', action: 'Get the unread notification count' },
 					{ name: 'Mark Notifications as Read', value: 'updateSeen', action: 'Mark notifications as read' },
 				],
@@ -240,18 +240,18 @@ export class BlueskyOpen implements INodeType {
 				noDataExpression: true,
 				displayOptions: { show: { resource: ['user'] } },
 				options: [
-					{ name: 'Block a User', value: 'block', action: 'Block a user' },
-					{ name: 'Follow a User', value: 'follow', action: 'Follow a user' },
-					{ name: 'Get a User', value: 'get', action: 'Get a user' },
+					{ name: 'Block', value: 'block', action: 'Block a user' },
+					{ name: 'Follow', value: 'follow', action: 'Follow a user' },
+					{ name: 'Get', value: 'get', action: 'Get a user' },
 					{ name: 'Get Followers', value: 'getFollowers', action: 'Get followers' },
 					{ name: 'Get Follows', value: 'getFollows', action: 'Get follows' },
 					{ name: 'Get Profiles', value: 'getProfiles', action: 'Get profiles' },
 					{ name: 'Get Relationships', value: 'getRelationships', action: 'Get relationships' },
-					{ name: 'Mute a User', value: 'mute', action: 'Mute a user' },
-					{ name: 'Search Users', value: 'search', action: 'Search users' },
-					{ name: 'Unblock a User', value: 'unblock', action: 'Unblock a user' },
-					{ name: 'Unfollow a User', value: 'unfollow', action: 'Unfollow a user' },
-					{ name: 'Unmute a User', value: 'unmute', action: 'Unmute a user' },
+					{ name: 'Mute', value: 'mute', action: 'Mute a user' },
+					{ name: 'Search', value: 'search', action: 'Search users' },
+					{ name: 'Unblock', value: 'unblock', action: 'Unblock a user' },
+					{ name: 'Unfollow', value: 'unfollow', action: 'Unfollow a user' },
+					{ name: 'Unmute', value: 'unmute', action: 'Unmute a user' },
 				],
 				default: 'get',
 			},
@@ -384,7 +384,7 @@ export class BlueskyOpen implements INodeType {
 				type: 'string',
 				default: '',
 				displayOptions: { show: { resource: ['post'], operation: ['create'], embedType: ['quote', 'quoteWithImages', 'quoteWithLinkCard'] } },
-				description: 'CID of the quoted post (strong reference). If empty, the node fetches it with Get a Post first.',
+				description: 'CID of the quoted post (strong reference). If empty, the node fetches it with Get first.',
 			},
 			{
 				displayName: 'Post URI',
@@ -402,7 +402,7 @@ export class BlueskyOpen implements INodeType {
 				type: 'string',
 				default: '',
 				displayOptions: { show: { resource: ['post'], operation: ['getLikes', 'getReposts', 'getQuotes', 'like', 'repost'] } },
-				description: 'CID of the post. Optional: for Like / Repost, if empty the node fetches it with Get a Post first. For Get Likes / Reposts / Quotes it is passed through if given.',
+				description: 'CID of the post. Optional: for Like / Repost, if empty the node fetches it with Get first. For Get Likes / Reposts / Quotes it is passed through if given.',
 			},
 			{
 				displayName: 'Post URIs',
@@ -422,7 +422,7 @@ export class BlueskyOpen implements INodeType {
 				required: true,
 				placeholder: 'https://bsky.app/profile/…/post/… or at://…',
 				displayOptions: { show: { resource: ['post'], operation: ['unlike', 'unrepost'] } },
-				description: 'Post to unlike or unrepost — a full post AT-URI, a bsky.app post URL, or just the post ID — or the like / repost record itself: its full AT-URI or just its record ID, as returned by Like a Post / Repost a Post. When you give a post, the node finds your like / repost record(s) for it and deletes every match; if you have not liked or reposted that post, it fails with a clear error and deletes nothing. A bare ID is read as a record ID first, then as a post ID.',
+				description: 'Post to unlike or unrepost — a full post AT-URI, a bsky.app post URL, or just the post ID — or the like / repost record itself: its full AT-URI or just its record ID, as returned by Like / Repost. When you give a post, the node finds your like / repost record(s) for it and deletes every match; if you have not liked or reposted that post, it fails with a clear error and deletes nothing. A bare ID is read as a record ID first, then as a post ID.',
 			},
 			{
 				displayName: 'Thread Depth',
@@ -650,7 +650,7 @@ export class BlueskyOpen implements INodeType {
 				required: true,
 				placeholder: 'example.bsky.social or at://did:plc:…/app.bsky.graph.follow/…',
 				displayOptions: { show: { resource: ['user'], operation: ['unblock', 'unfollow'] } },
-				description: 'User to unblock or unfollow — a handle or DID — or the block / follow record itself: its full AT-URI, as returned by Block a User / Follow a User. When you give a user, the node finds your block / follow record for them and deletes it; if there is none, it fails with a clear error and deletes nothing.',
+				description: 'User to unblock or unfollow — a handle or DID — or the block / follow record itself: its full AT-URI, as returned by Block / Follow. When you give a user, the node finds your block / follow record for them and deletes it; if there is none, it fails with a clear error and deletes nothing.',
 			},
 			{
 				displayName: 'Search Query',
@@ -966,7 +966,7 @@ export class BlueskyOpen implements INodeType {
 					} else if (operation === 'get') {
 						const rawUris = parseCommaList(this.getNodeParameter('postUris', itemIndex, '') as string);
 						if (rawUris.length < 1 || rawUris.length > 25) {
-							throw new NodeOperationError(this.getNode(), `Get a Post needs 1–25 post references, got ${rawUris.length}.`, { itemIndex });
+							throw new NodeOperationError(this.getNode(), `Get needs 1–25 post references, got ${rawUris.length}.`, { itemIndex });
 						}
 						const uris: string[] = [];
 						for (const rawUri of rawUris) uris.push(await resolvePostRef(rawUri));

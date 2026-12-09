@@ -2,7 +2,7 @@
 
 Bluesky via the AT Protocol, with a fresh session on every execution.
 **Bluesky Open v0.3.1** — 31 operations in 4 resources, plus 3 embed
-options inside Create a Post (34 features locked Nov 7, 2026).
+options inside Create (34 features locked Nov 7, 2026).
 
 ## Why this node exists
 
@@ -67,19 +67,19 @@ Use a **separate credential per account**. For testing, create a test
 Bluesky account and a second "Bluesky Open API" credential for it —
 never test new operations on a production account.
 
-## Resources and operations (v0.3.1)
+## Resources and operations (v0.3.4)
 
 Operations are grouped by resource, so no list is ever longer than 12.
 
 **Post (12)**
-- Create a Post — text, facets, langs, tags, plus embeds (below)
-- Delete a Post — post AT-URI; only the credential account's own posts
-- Get a Post — 1–25 post AT-URIs (`app.bsky.feed.getPosts`)
+- Create — text, facets, langs, tags, plus embeds (below)
+- Delete — post AT-URI; only the credential account's own posts
+- Get — 1–25 post AT-URIs (`app.bsky.feed.getPosts`)
 - Get the Likes of a Post / Get the Reposts of a Post / Get Quotes of a Post
 - Get a Post Thread — depth and parent height, each 0–10
-- Like a Post / Repost a Post — post URI, CID fetched first if not given
-- Search Posts — query, sort (top/latest), author, tag, language
-- Unlike a Post / Unrepost a Post — the post itself (AT-URI, bsky.app
+- Like / Repost — post URI, CID fetched first if not given
+- Search — query, sort (top/latest), author, tag, language
+- Unlike / Unrepost — the post itself (AT-URI, bsky.app
   URL, or post ID), or the like/repost record URI returned by
   Like/Repost; giving the post finds and deletes every matching record
 
@@ -93,7 +93,7 @@ Operations are grouped by resource, so no list is ever longer than 12.
   is no User input — the node uses the session DID)
 
 **Notification (3)**
-- Get Many Notifications — default reasons are mentions and replies
+- Get Many — default reasons are mentions and replies
   only; likes, reposts and follows appear only in `reasonCounts`;
   quotes are out unless explicitly included. Returns
   `{ notifications, reasonCounts, cursor, seenAt }`. Fetching never
@@ -102,22 +102,22 @@ Operations are grouped by resource, so no list is ever longer than 12.
 - Mark Notifications as Read — explicit only, `seenAt` (defaults to now)
 
 **User (12)**
-- Block a User / Follow a User — handle or DID, resolved to a DID
-- Unblock a User / Unfollow a User — the user (handle or DID), or the
+- Block / Follow — handle or DID, resolved to a DID
+- Unblock / Unfollow — the user (handle or DID), or the
   block/follow **record URI** returned by Block/Follow; giving the
   user finds and deletes their record
-- Get a User / Get Profiles (1–25 users) / Get Relationships
+- Get / Get Profiles (1–25 users) / Get Relationships
   (first user is the account, the rest are the other accounts).
-  Get a User, Get Followers and Get Follows take an empty user to
+  Get a user, Get Followers and Get Follows take an empty user to
   mean your own account.
 - Get Followers / Get Follows
-- Mute a User / Unmute a User — `muteActor` / `unmuteActor` procedures,
+- Mute / Unmute — `muteActor` / `unmuteActor` procedures,
   with optional reposts-only / quote-posts-only scope on Mute
-- Search Users
+- Search
 
 List operations return the API response as a single item
 (`{ feed, cursor }`, `{ posts, cursor }`, `{ subjects, cursor }`, …)
-so pagination uses `$json.cursor`. Get a Post / Get a User return the
+so pagination uses `$json.cursor`. Get a post / Get a user return the
 single object / response as-is. Create / Like / Repost / Follow / Block
 return the `createRecord` response (`uri`, `cid`, …). Delete returns
 `{ deleted: true, uri, collection }`. Unlike / Unrepost / Unblock /
@@ -130,9 +130,9 @@ Mute / Unmute return `{ actor, muted }`. Mark as Read returns
 
 ## Post references (v0.3.1)
 
-Every post-URI input — Delete a Post, Get a Post, Get the Likes /
-Reposts / Quotes of a Post, Get a Post Thread, Like a Post, Repost a
-Post, Unlike / Unrepost a Post, and the Quoted Post field on Create —
+Every post-URI input — Delete, Get, Get the Likes /
+Reposts / Quotes of a Post, Get a Post Thread, Like, Repost,
+Unlike / Unrepost, and the Quoted Post field on Create —
 accepts any of these three forms:
 
 1. **Full AT-URI:** `at://did:plc:…/app.bsky.feed.post/<post-id>`, or
@@ -172,7 +172,7 @@ there is a plainer thing to name instead:
   with the same stripping rules as post URLs. A bare feed ID is not
   accepted — on its own it does not say whose feed it is.
 - **Blank user means you:** Get the Feed of an Account, Get Followers,
-  Get Follows and Get a User all take an empty User field to mean the
+  Get Follows and Get a user all take an empty User field to mean the
   credential account (the node uses the DID from the fresh session,
   the same way Get the Actor Likes already does).
 - **Plain-language labels:** fields are called **User** / **Users**
@@ -199,7 +199,7 @@ account's record, the node fails with a clear error instead of
 deleting anything. A bare post ID can therefore never delete someone
 else's post — it can only ever name your own.
 
-## Create embeds (inside Create a Post, not separate operations)
+## Create embeds (inside Create, not separate operations)
 
 - **Images** — 1–4 images, each from a binary property on the input
   item (from a previous node, e.g. HTTP Request or Read Binary File),
@@ -266,7 +266,7 @@ above.
 
 Build a minimal workflow to try it out:
 
-Manual Trigger → Set (text) → Bluesky Open (Post: Create a Post) → (output)
+Manual Trigger → Set (text) → Bluesky Open (Post: Create) → (output)
 
 Create the Bluesky Open API credential, set the Set node text to a
 clearly-marked test post, run it manually, and delete the test post

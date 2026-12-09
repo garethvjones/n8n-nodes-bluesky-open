@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.4] - 2026-12-08
+
+### Fixed
+
+- Operation display names no longer repeat the resource, per n8n's
+  community-node guidelines (`@n8n/scan-community-package` reported 34
+  warnings): "Create a Post" is now "Create", "Block a User" is now
+  "Block", and so on for all 17 affected operations. Operation values
+  are unchanged, so existing workflows are unaffected. README and
+  field descriptions updated to match.
+
 ## [0.3.3] - 2026-12-08
 
 ### Fixed

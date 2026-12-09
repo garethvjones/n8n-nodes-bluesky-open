@@ -45,5 +45,5 @@
     "lint": "n8n-node lint",
     "test": "npm run build && node --test test/richtext.test.mjs test/bluesky.test.mjs"
   },
-  "version": "0.3.3"
+  "version": "0.3.4"
 }
