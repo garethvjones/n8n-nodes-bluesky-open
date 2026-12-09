@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.3] - 2026-12-08
+
+### Fixed
+
+- `npm test` now builds first. The tests import the compiled output in
+  `dist/`, which does not exist in a fresh checkout, so the publish
+  workflow's Test step failed before any test ran. Building first fixes
+  the workflow and also fixes `npm test` for anyone cloning the repo.
+
 ## [0.3.2] - 2026-12-08
 
 ### Changed

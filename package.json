@@ -43,7 +43,7 @@
     "build": "n8n-node build",
     "dev": "n8n-node dev",
     "lint": "n8n-node lint",
-    "test": "node --test test/richtext.test.mjs test/bluesky.test.mjs"
+    "test": "npm run build && node --test test/richtext.test.mjs test/bluesky.test.mjs"
   },
-  "version": "0.3.2"
+  "version": "0.3.3"
 }
