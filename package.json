@@ -1,0 +1,49 @@
+{
+  "author": {
+    "email": "bso@garethvjones.dev",
+    "name": "Fungi Explained project"
+  },
+  "description": "Post to Bluesky via the AT Protocol, with a fresh session on every execution. No cached tokens, no swallowed errors.",
+  "devDependencies": {
+    "@n8n/node-cli": "*",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://garethvjones.github.io/n8n-nodes-bluesky-open/",
+  "keywords": [
+    "n8n-community-node-package",
+    "bluesky",
+    "bsky",
+    "atproto"
+  ],
+  "license": "MIT",
+  "main": "index.js",
+  "n8n": {
+    "credentials": [
+      "dist/credentials/BlueskyOpenApi.credentials.js"
+    ],
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/Bluesky/BlueskyOpen.node.js"
+    ]
+  },
+  "name": "n8n-nodes-bluesky-open",
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/garethvjones/n8n-nodes-bluesky-open"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "test": "node --test test/richtext.test.mjs test/bluesky.test.mjs"
+  },
+  "version": "0.3.1"
+}
